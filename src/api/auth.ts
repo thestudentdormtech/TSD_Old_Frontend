@@ -1,62 +1,18 @@
-const API_BASE =
-    window.location.hostname === "localhost"
-        ? "http://localhost:5001"
-        : "https://tsd-backend-wxzv.onrender.com";
-
-/**
- * LOGIN
- */
-export async function login(email: string, password: string) {
-    const res = await fetch(`${API_BASE}/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email, password }),
-    });
-
-    if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text || "Login failed");
-    }
-
-    return res.json();
-}
+export const login = (pwd: string): boolean => {
+  return pwd === import.meta.env.VITE_ADMIN_PASSWORD;
+};
 
 
-/**
- * REGISTER
- */
-export async function register(
-    email: string,
-    password: string,
-    role: "student" | "provider"
-) {
-    const res = await fetch(`${API_BASE}/api/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email, password, role }),
-    });
+export const setSession = (): void => {
+  localStorage.setItem("tsd_admin_session", "true");
+};
 
-    if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text || "Registration failed");
-    }
 
-    return res.json();
-}
+export const clearSession = (): void => {
+  localStorage.removeItem("tsd_admin_session");
+};
 
-/**
- * GET CURRENT USER
- */
-export async function getMe() {
-    const res = await fetch(`${API_BASE}/api/auth/me`, {
-        credentials: "include",
-    });
 
-    if (!res.ok) {
-        return null; // not logged in / expired session
-    }
-
-    return res.json();
-}
+export const isAuthed = (): boolean => {
+  return localStorage.getItem("tsd_admin_session") === "true";
+};
