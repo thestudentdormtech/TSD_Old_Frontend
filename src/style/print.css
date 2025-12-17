@@ -1,0 +1,102 @@
+/* styles/print.css */
+
+@media print {
+  /* Hide navigation, footer, buttons */
+  header,
+  footer,
+  nav,
+  .no-print,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Expand content to full width, remove spacing */
+  main, body {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Remove spacing utilities like space-y-16 */
+  .space-y-16 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0 !important;
+  }
+
+  /* Remove padding from containers */
+  .py-16,
+  .px-6,
+  .p-6,
+  section {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Remove margins from text elements */
+  h1, h2, h3, p {
+    margin: 0 !important;
+  }
+
+  /* Tables: full width and clean borders */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 12pt;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  table th,
+  table td {
+    border: 1px solid #000 !important;
+    padding: 6px !important;
+    text-align: left !important;
+     word-wrap: break-word !important;  /* break long words */
+    white-space: normal !important;    /* allow wrapping */
+    max-width: 200px !important;       /* prevent overflow outside page */
+  }
+
+  /* Force black headings */
+  h1, h2, h3 {
+    color: #000 !important;
+  }
+
+  /* Optional: Ensure logo prints in full width if used */
+  .print-logo img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Show elements explicitly for print */
+  .print\:flex {
+    display: flex !important;
+  }
+
+  .print\:block {
+    display: block !important;
+  }
+  /* Remove spacing between hero and content */
+.hero-section {
+    height: auto !important;
+    min-height: auto !important;
+    background: none !important;
+    background-image: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+ .hero-section * {
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+/* Ensure content section starts immediately after hero */
+.print-section,
+.space-y-16 {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.hero-section + div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+}

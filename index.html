@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+  http-equiv="Content-Security-Policy"
+  content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: https:;
+    font-src 'self' https:;
+    connect-src 
+      'self'
+      https://tsd-backend-wxzv.onrender.com
+      wss://tsd-backend-wxzv.onrender.com
+      https://*.supabase.co
+      https://api.emailjs.com
+      https://*.google-analytics.com
+      https://*.analytics.google.com
+      https://*.googletagmanager.com;
+    frame-ancestors 'self';
+    object-src 'none';
+  "
+/>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Student Dorm</title>
+
+    <!-- 💬 SEO Meta Description -->
+    <meta
+      name="description"
+      content="The Student Dorm (TSD) connects students across the UAE with accommodation, events, discounts, and relocation support — your all-in-one student hub."
+    />
+
+    <!-- 🔑 Keywords -->
+    <meta
+      name="keywords"
+      content="The Student Dorm, TSD, student housing UAE, accommodation Dubai, student events, internships UAE, student discounts"
+    />
+
+    <meta name="theme-color" content="#004AAD" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
+
+    <!-- Manifest -->
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- ✅ Removed Google Fonts -->
+    <!-- ✅ Removed inline <style> -->
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+/* ✅ Self-hosted Bricolage Grotesque — CSP Safe */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage/bricolage-grotesque-v9-latin-200.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage/bricolage-grotesque-v9-latin-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage/bricolage-grotesque-v9-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage/bricolage-grotesque-v9-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage/bricolage-grotesque-v9-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage/bricolage-grotesque-v9-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage/bricolage-grotesque-v9-latin-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+.font-bricolage {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+/* Tailwind base layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ✅ Global font */
+body {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbars */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ✅ Ripple animation — FIXED (your version was broken) */
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Ripple styling */
+.animate-ripple {
+  animation: ripple 0.6s linear;
+  position: absolute;
+  pointer-events: none;
+  transform: scale(0);
+}
+
+/* Social Icons */
+.social-icon {
+  font-size: 24px;
+  margin: 0 10px;
+  text-decoration: none;
+  color: white;
+}
+
+/* Shimmer animation */
+@keyframes shimmerDiagonal {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.closed-shimmer {
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(128, 128, 128, 0.1) 0,
+      rgba(128, 128, 128, 0.1) 2px,
+      transparent 2px,
+      transparent 20px
+    ),
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0) 25%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0) 75%
+    );
+  background-size: 200% 200%;
+  animation: shimmerDiagonal 6s linear infinite;
+}

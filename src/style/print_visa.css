@@ -1,0 +1,207 @@
+/* styles/print_visa.css */
+@media print {
+  /* Hide navigation, footer, interactive elements */
+  header,
+  footer,
+  nav,
+  .no-print,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    background: none !important;
+    background-image: none !important;
+    background-attachment: scroll !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    page-break-inside: auto !important;
+    page-break-before: auto !important;
+    page-break-after: auto !important;
+    break-inside: auto !important;
+    break-before: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Show print-only elements */
+  .print\:block {
+    display: block !important;
+  }
+
+  .print\:flex {
+    display: flex !important;
+  }
+
+  /* Show logo at top in print */
+  .print-logo {
+    display: block !important;
+    text-align: center;
+    margin: 0 0 16px 0 !important;
+  }
+
+  .print-logo img {
+    max-height: 60px !important;
+    margin: 0 auto 12px auto !important;
+  }
+
+  /* Main layout: remove padding/margin */
+  main,
+  .print-section {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* One-column layout override for grid */
+  .print-section .grid {
+    display: block !important;
+  }
+
+  .print-section .grid > div {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Remove Tailwind vertical spacing (space-y) */
+  .space-y-16 > * + * {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .space-y-12 > * + * {
+    margin: 0 !important;
+  }
+
+  .space-y-6 > * + * {
+    margin: 0 !important;
+  }
+
+  /* Remove padding/margin from utility classes */
+  .py-16, .pt-16, .pb-16,
+  .py-12, .pt-12, .pb-12,
+  .py-6, .pt-6, .pb-6,
+  .mb-4, .mt-4 {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Remove all background colors */
+  body,
+  header,
+  footer,
+  nav,
+  section,
+  .print-section,
+  .timeline-section,
+  .timeline-item,
+  .timeline-step {
+    background: none !important;
+    background-color: transparent !important;
+  }
+
+  /* ✅ REMOVE all margin/padding from sections */
+  section,
+  .print-section,
+  .timeline-section,
+  .timeline-item,
+  .timeline-step {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  /* Optional: spacing only between sections if needed */
+  section + section,
+  .print-section + .print-section,
+  .timeline-section + .timeline-section {
+    margin-top: 0 !important; /* Set to 0 for no spacing */
+  }
+
+  /* Avoid breaking inside small blocks */
+  .print-block {
+    page-break-inside: avoid !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Typography cleanup */
+  h1, h2, h3, h4 {
+    color: #000 !important;
+    margin: 0 0 8px 0 !important;
+    page-break-after: avoid !important;
+  }
+
+  p,
+  li {
+    margin: 0 0 6px 0 !important;
+    color: #000 !important;
+  }
+
+  /* Table formatting */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 12pt;
+  }
+
+  table th,
+  table td {
+    border: 1px solid #000 !important;
+    padding: 6px !important;
+    text-align: left !important;
+  }
+
+  /* Remove Tailwind gaps */
+  .gap-12,
+  .gap-6,
+  .gap-y-12,
+  .gap-y-6 {
+    gap: 0 !important;
+  }
+
+  /* Force Lucide icons to print */
+  svg.lucide {
+    stroke: #000 !important;
+    fill: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    visibility: visible !important;
+    display: inline-block !important;
+  }
+
+  /* Prevent automatic page breaks mid-section */
+  .page-break {
+    page-break-before: always !important;
+  }
+
+  /* Adjustments for PDF/print preview mode */
+  .download-mode .hero-section {
+    background: none !important;
+    background-image: none !important;
+  }
+
+  .download-mode .print\:hidden,
+  .download-mode .no-print {
+    display: none !important;
+  }
+
+  /* Hide buttons & non-essential UI */
+  button {
+    display: none !important;
+  }
+
+  /* Force white background on page */
+  body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hero-section + .print-section {
+    margin-top: 4px !important; /* Adjust this value as needed */
+    padding-top: 16px !important;
+  }
+}
