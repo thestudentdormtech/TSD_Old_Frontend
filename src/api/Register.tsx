@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { register } from "./auth";
+mport { register } from "../api/auth";
 import { useNavigate } from "react-router-dom";
 
 export default function Register() {
