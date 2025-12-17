@@ -1,8 +1,5 @@
-// src/lib/analytics.ts
-import supabase from "./../supabaseClient";
-
 /* ---------------------------------------------------------
-   GET VISITOR ID (Local fingerprint)
+   GET VISITOR ID 
 --------------------------------------------------------- */
 export async function getVisitorId() {
   let vid = localStorage.getItem("tsd_vid");
@@ -31,50 +28,47 @@ export async function getVisitorId() {
 }
 
 /* ---------------------------------------------------------
-   SEND ANALYTICS EVENT (Main function)
+   SEND ANALYTICS EVENT
 --------------------------------------------------------- */
 export async function tsdTrack(name: string, data: any = {}) {
   try {
-    const backendUrl =
-      window.location.hostname === "localhost"
-        ? "http://localhost:5001"
-        : import.meta.env.VITE_BACKEND_URL ||
-        "https://tsd-backend-wxzv.onrender.com";
+    const FUNCTIONS_BASE = import.meta.env.VITE_SUPABASE_FUNCTIONS_URL;
+    const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+    // Safety guard
+    if (!FUNCTIONS_BASE || !ANON_KEY) return;
+
+    const visitor_id = await getVisitorId();
+    const session_id = localStorage.getItem("tsd_session");
 
     const payload = {
-      event_name: name,
-      event_data: data,
+      visitor_id,
+      session_id,
+      event_type: name,
       page_url: window.location.pathname,
-      session_id: localStorage.getItem("tsd_session"),
+      referrer: document.referrer,
+      device: /Mobi|Android/i.test(navigator.userAgent)
+        ? "mobile"
+        : "desktop",
+      props: data ?? {},
     };
 
-    if (name === "page_view") {
-      await fetch(`${backendUrl}/api/analytics/view`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          page_url: window.location.pathname,
-          session_id: localStorage.getItem("tsd_session"),
-          device: /Mobi|Android/i.test(navigator.userAgent)
-            ? "mobile"
-            : "desktop",
-          referrer: document.referrer,
-        }),
-      });
-    } else {
-      await fetch(`${backendUrl}/api/analytics/event`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-    }
+    await fetch(`${FUNCTIONS_BASE}/ingest-analytics`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: ANON_KEY,
+        Authorization: `Bearer ${ANON_KEY}`,
+      },
+      body: JSON.stringify(payload),
+    });
   } catch (err) {
     console.error("TSD Analytics failed:", err);
   }
 }
 
 /* ---------------------------------------------------------
-   LISTING EVENTS (ADDED – NO UI IMPACT)
+   LISTING EVENTS
 --------------------------------------------------------- */
 export function trackListingEvent(
   event_name: string,
@@ -96,7 +90,7 @@ export function trackListingEvent(
 export function initAnalytics() {
   if (window.location.pathname.startsWith("/admin")) return;
 
-  tsdTrack("page_view", {});
+  tsdTrack("page_view");
 
   document.addEventListener("click", (e) => {
     const target = e.target as HTMLElement | null;
@@ -108,7 +102,7 @@ export function initAnalytics() {
       info = el.getAttribute("data-track-info")
         ? JSON.parse(el.getAttribute("data-track-info")!)
         : {};
-    } catch { }
+    } catch {}
 
     tsdTrack(el.getAttribute("data-track") || "interaction", info);
   });
