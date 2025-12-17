@@ -19,19 +19,32 @@ export default function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [role, setRole] = useState<string | null>(null);
 
+  const sidebarWidth = collapsed ? "w-20" : "w-64";
+
   useEffect(() => {
-    const storedRole = localStorage.getItem("tsd_admin_role");
-    setRole(storedRole);
+    const rawUser = localStorage.getItem("tsd_user");
+    if (!rawUser) return;
+
+    try {
+      const user = JSON.parse(rawUser);
+      setRole(user.role || null);
+    } catch {
+      setRole(null);
+    }
   }, []);
 
   if (!role) {
-    return null;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#071739] text-white">
+        Loading admin panel...
+      </div>
+    );
   }
-
-  const sidebarWidth = collapsed ? "w-20" : "w-64";
 
   return (
     <div className="flex min-h-screen w-screen">
+
+      {/* SIDEBAR */}
       <aside
         className={`
           ${sidebarWidth}
@@ -46,6 +59,7 @@ export default function AdminLayout() {
           overflow-hidden
         `}
       >
+        {/* TOP SECTION */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-2">
             <img
@@ -70,7 +84,9 @@ export default function AdminLayout() {
           </button>
         </div>
 
+        {/* NAVIGATION */}
         <nav className="flex flex-col gap-2 text-sm">
+
           <TSDNavLink collapsed={collapsed} to="/admin/dashboard" icon={<LayoutDashboard size={18} />}>
             Dashboard
           </TSDNavLink>
@@ -132,8 +148,10 @@ export default function AdminLayout() {
               Sales Management
             </TSDNavLink>
           )}
+
         </nav>
 
+        {/* LOGOUT */}
         <div className="mt-auto pt-10">
           <button
             className={`
@@ -150,17 +168,15 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      <main
-        className={`transition-all duration-300 ${
-          collapsed ? "ml-20" : "ml-64"
-        } flex-1 min-h-screen p-8`}
-      >
+      {/* MAIN */}
+      <main className={`transition-all duration-300 ${collapsed ? "ml-20" : "ml-64"} flex-1 min-h-screen p-8`}>
         <Outlet />
       </main>
     </div>
   );
 }
 
+/* MAIN NAV LINK */
 function TSDNavLink({ to, icon, children, collapsed }) {
   return (
     <NavLink
@@ -182,6 +198,7 @@ function TSDNavLink({ to, icon, children, collapsed }) {
   );
 }
 
+/* SUB NAV LINK */
 function TSDNavLinkSmall({ to, label }) {
   return (
     <NavLink
