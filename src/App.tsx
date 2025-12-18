@@ -10,7 +10,7 @@ import { useEffect } from "react";
    AUTH (FRONTEND)
 ======================= */
 import Login from "./pages/auth/Login";
-import Register from "./api/Register";
+import Register from "./pages/auth/Register";
 
 /* =======================
    ADMIN UI
@@ -26,6 +26,15 @@ import Analytics from "./admin/Analytics";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTopn";
+
+/* =======================
+   PROVIDER
+======================= */
+import ProviderDashboard from "./provider/ProviderDashboard";
+import ProviderRoute from "./components/ProviderRoute";
+import ProviderLayout from "./provider/ProviderLayout";
+import ProviderAnalyticsDashboard from "./provider/ProviderAnalyticsDashboard";
+import ProviderListings from "./provider/ProviderListings";
 
 /* =======================
    STUDENT / PUBLIC PAGES
@@ -113,7 +122,6 @@ export default function App() {
 
       <main className="flex-grow">
         <Routes>
-
           {/* PUBLIC */}
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -125,12 +133,18 @@ export default function App() {
           <Route path="/students/discounts" element={<Discounts />} />
           <Route path="/students/careers" element={<Careers />} />
           <Route path="/students/CareerPage" element={<CareerPage />} />
-          <Route path="/students/CareersInterestForm" element={<CareersInterestForm />} />
+          <Route
+            path="/students/CareersInterestForm"
+            element={<CareersInterestForm />}
+          />
           <Route path="/students/events" element={<EventsPage />} />
           <Route path="/students/emergency" element={<Emergency />} />
           <Route path="/students/attractions" element={<Attractions />} />
           <Route path="/providers" element={<Providers />} />
-          <Route path="/pages/ProviderInterestForm" element={<ProviderInterestForm />} />
+          <Route
+            path="/pages/ProviderInterestForm"
+            element={<ProviderInterestForm />}
+          />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/cv-guide" element={<BlogCvGuide />} />
           <Route path="/blog/interview-tips" element={<BlogInterviewTips />} />
@@ -146,12 +160,31 @@ export default function App() {
 
           {/* ADMIN */}
           <Route path="/admin/login" element={<AdminLogin />} />
-
           <Route path="/admin" element={<AdminLayout />}>
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="analytics" element={<Analytics />} />
           </Route>
 
+          {/* PROVIDER (PROTECTED) */}
+
+{/* PROVIDER (PROTECTED) */}
+<Route
+  path="/provider"
+  element={
+    <ProviderRoute>
+      <ProviderLayout />
+    </ProviderRoute>
+  }
+>
+  <Route path="dashboard" element={<ProviderDashboard />} />
+  <Route path="analytics" element={<ProviderAnalyticsDashboard />} />
+  <Route path="listings" element={<ProviderListings />} />
+</Route>
+
+
+
+          {/* FALLBACK */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
         <Toaster position="top-center" />
