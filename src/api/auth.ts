@@ -9,28 +9,40 @@ export interface LoginResponse {
   };
 }
 
-export async function login(email: string, password: string) {
-  const { data, error } = await supabase.auth.signInWithPassword({
+export async function login(
+  email: string,
+  password: string
+): Promise<LoginResponse> {
+  // 1️⃣ Backend login (role check, admin/provider logic)
+  const res = await fetch(
+    "https://tsd-backend-wxzv.onrender.com/api/auth/login",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    }
+  );
+
+  if (!res.ok) {
+    return { success: false };
+  }
+
+  const data = await res.json();
+
+  // 2️⃣ ALSO create Supabase session (CRITICAL)
+  const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
   });
 
   if (error) {
-    console.error("Login error:", error.message);
+    console.error("Supabase sign-in failed:", error);
     return { success: false };
   }
 
-  const role = data.user?.user_metadata?.role ?? null;
-
-  return {
-    success: true,
-    user: {
-      id: data.user.id,
-      email: data.user.email!,
-      role,
-    },
-  };
+  return data;
 }
+
 
 /* ======================
    REGISTER (SUPABASE)
