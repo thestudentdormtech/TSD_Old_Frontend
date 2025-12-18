@@ -13,35 +13,55 @@ export async function login(
   email: string,
   password: string
 ): Promise<LoginResponse> {
-  // 1️⃣ Backend login (role check, admin/provider logic)
-  const res = await fetch(
-    "https://tsd-backend-wxzv.onrender.com/api/auth/login",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    }
-  );
+  const isAdmin = email.endsWith("@tsd.com") && email.startsWith("admin");
 
-  if (!res.ok) {
-    return { success: false };
+  // =========================
+  // ADMIN → BACKEND LOGIN
+  // =========================
+  if (isAdmin) {
+    const res = await fetch(
+      "https://tsd-backend-wxzv.onrender.com/api/auth/login",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      }
+    );
+
+    if (!res.ok) return { success: false };
+
+    const data = await res.json();
+
+    // ALSO sync Supabase session
+    await supabase.auth.signInWithPassword({ email, password });
+
+    return data;
   }
 
-  const data = await res.json();
-
-  // 2️⃣ ALSO create Supabase session (CRITICAL)
-  const { error } = await supabase.auth.signInWithPassword({
+  // =========================
+  // PROVIDER / STUDENT → SUPABASE ONLY
+  // =========================
+  const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
   });
 
-  if (error) {
-    console.error("Supabase sign-in failed:", error);
+  if (error || !data.user) {
+    console.error("Supabase login failed:", error);
     return { success: false };
   }
 
-  return data;
+  // Role will be fetched from `profiles` by AuthContext
+  return {
+    success: true,
+    user: {
+      id: data.user.id,
+      email: data.user.email!,
+      role: "provider", // temp; AuthContext will overwrite
+    },
+  };
 }
+
 
 
 /* ======================
