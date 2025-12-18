@@ -1,182 +1,114 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { login, getMe } from "../../api/auth";
-
+import { login } from "../../api/auth";
 
 export default function Login() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setError("");
-        setLoading(true);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
 
-        try {
-            const res = await login(email, password);
+    const res = await login(email, password);
 
-            if (!res?.success || !res.user) {
-                setError("Invalid email or password");
-                setLoading(false);
-                return;
-            }
+    if (!res.success || !res.user) {
+      setError("Invalid email or password");
+      setLoading(false);
+      return;
+    }
 
-            // ✅ STORE SESSION
-            localStorage.setItem(
-                "tsd_user",
-                JSON.stringify({
-                    id: res.user.id,
-                    email: res.user.email,
-                    role: res.user.role,
-                })
-            );
+    localStorage.setItem("tsd_user", JSON.stringify(res.user));
 
-            console.log("✅ Logged in:", res.user);
+    if (res.user.role === "provider") {
+      navigate("/provider/dashboard", { replace: true });
+    } else if (res.user.role === "admin") {
+      navigate("/admin/dashboard", { replace: true });
+    } else {
+      navigate("/", { replace: true });
+    }
 
-            // ✅ REDIRECT ONCE
-            if (res.user.role === "provider") {
-                navigate("/provider/dashboard", { replace: true });
-            } else if (res.user.role === "admin") {
-                navigate("/admin/dashboard", { replace: true });
-            } else {
-                navigate("/", { replace: true });
-            }
+    setLoading(false);
+  };
 
-        } catch (err) {
-            console.error(err);
-            setError("Login failed");
-        } finally {
-            setLoading(false);
-        }
-    };
+  return (
+    <div
+      className="min-h-screen flex items-center justify-center px-4"
+      style={{
+        background:
+          "linear-gradient(135deg, #002060 0%, rgb(14, 59, 119) 100%)",
+      }}
+    >
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 animate-fade-in">
+        {/* Brand */}
+        <h1 className="text-center text-3xl font-extrabold mb-2 text-[#0e3b77]">
+          The Student Dorm
+        </h1>
+        <p className="text-center text-sm text-gray-500 mb-6">
+          Welcome back! Please sign in to continue
+        </p>
 
+        {/* Error */}
+        {error && (
+          <div className="mb-4 rounded-lg bg-red-100 text-red-700 px-4 py-2 text-sm">
+            {error}
+          </div>
+        )}
 
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="block text-sm font-semibold text-[#0e3b77] mb-1">
+              Email
+            </label>
+            <input
+              type="email"
+              placeholder="you@example.com"
+              className="w-full rounded-lg border border-[#0e3b77] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#f99f53]"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
 
-    return (
-        <div
-            style={{
-                background: "#002060",
-                minHeight: "100vh",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                padding: 16,
-            }}
-        >
-            <div
-                style={{
-                    width: "100%",
-                    maxWidth: 420,
-                    background: "#ffffff",
-                    borderRadius: 14,
-                    padding: 28,
-                    boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
-                }}
-            >
-                <h1
-                    style={{
-                        textAlign: "center",
-                        marginBottom: 20,
-                        color: "rgb(14, 59, 119)",
-                        fontSize: "1.6rem",
-                        fontWeight: 700,
-                    }}
-                >
-                    The Student Dorm
-                </h1>
+          <div>
+            <label className="block text-sm font-semibold text-[#0e3b77] mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              placeholder="••••••••"
+              className="w-full rounded-lg border border-[#0e3b77] px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#f99f53]"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
 
-                {error && (
-                    <p
-                        style={{
-                            color: "red",
-                            fontSize: "0.85rem",
-                            background: "#ffe6e6",
-                            padding: 8,
-                            borderRadius: 6,
-                            marginBottom: 10,
-                        }}
-                    >
-                        {error}
-                    </p>
-                )}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-lg bg-[#0e3b77] py-3 font-semibold text-white transition-all hover:bg-[#f99f53] hover:text-[#002060] disabled:opacity-60"
+          >
+            {loading ? "Signing in..." : "Sign In"}
+          </button>
+        </form>
 
-                <form onSubmit={handleSubmit}>
-                    <label style={{ fontSize: "0.9rem", fontWeight: 600 }}>
-                        Email
-                    </label>
-                    <input
-                        type="email"
-                        placeholder="you@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        style={{
-                            width: "100%",
-                            padding: 10,
-                            borderRadius: 8,
-                            border: "1px solid rgb(14, 59, 119)",
-                            marginTop: 6,
-                            marginBottom: 16,
-                        }}
-                    />
-
-                    <label style={{ fontSize: "0.9rem", fontWeight: 600 }}>
-                        Password
-                    </label>
-                    <input
-                        type="password"
-                        placeholder="••••••••"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        style={{
-                            width: "100%",
-                            padding: 10,
-                            borderRadius: 8,
-                            border: "1px solid rgb(14, 59, 119)",
-                            marginTop: 6,
-                            marginBottom: 16,
-                        }}
-                    />
-
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        style={{
-                            width: "100%",
-                            padding: 12,
-                            border: "none",
-                            borderRadius: 8,
-                            background: "rgb(14, 59, 119)",
-                            color: "#ffffff",
-                            fontSize: "1rem",
-                            fontWeight: 600,
-                            cursor: "pointer",
-                            opacity: loading ? 0.7 : 1,
-                        }}
-                    >
-                        {loading ? "Signing in..." : "Sign In"}
-                    </button>
-                </form>
-
-                <Link
-                    to="/register"
-                    style={{
-                        display: "block",
-                        textAlign: "center",
-                        marginTop: 12,
-                        color: "rgb(249, 159, 83)",
-                        fontWeight: 600,
-                        textDecoration: "none",
-                    }}
-                >
-                    Create an account
-                </Link>
-            </div>
+        {/* Footer links */}
+        <div className="mt-6 text-center">
+          <Link
+            to="/register"
+            className="text-sm font-semibold text-[#f99f53] hover:underline"
+          >
+            Create an account
+          </Link>
         </div>
-    );
+      </div>
+    </div>
+  );
 }
