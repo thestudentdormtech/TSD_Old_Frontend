@@ -1,53 +1,56 @@
-const API_BASE = "https://tsd-backend-wxzv.onrender.com";
+import supabase from "../supabaseClient";
 
-/* ======================
-   LOGIN
-====================== */
 export async function login(email: string, password: string) {
-  const res = await fetch(`${API_BASE}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ email, password }),
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
   });
 
-  if (!res.ok) {
-    throw new Error("Login failed");
+  if (error || !data.user) {
+    return { success: false };
   }
 
-  return res.json();
-}
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("id, role")
+    .eq("id", data.user.id)
+    .single();
 
-/* ======================
-   REGISTER
-====================== */
-export async function register(
-  email: string,
-  password: string,
-  role: "student" | "provider"
-) {
-  const res = await fetch(`${API_BASE}/api/auth/register`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ email, password, role }),
-  });
-
-  if (!res.ok) {
-    throw new Error("Registration failed");
+  if (!profile) {
+    return { success: false };
   }
 
-  return res.json();
+  return {
+    success: true,
+    user: {
+      id: data.user.id,
+      email: data.user.email,
+      role: profile.role,
+    },
+  };
 }
 
-/* ======================
-   GET CURRENT USER
-====================== */
+export async function logout() {
+  await supabase.auth.signOut();
+}
+
 export async function getMe() {
-  const res = await fetch(`${API_BASE}/api/auth/me`, {
-    credentials: "include",
-  });
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) return null;
 
-  if (!res.ok) return null;
-  return res.json();
+  const user = data.session.user;
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (!profile) return null;
+
+  return {
+    id: user.id,
+    email: user.email,
+    role: profile.role,
+  };
 }
