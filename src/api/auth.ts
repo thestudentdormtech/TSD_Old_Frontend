@@ -9,18 +9,29 @@ export interface LoginResponse {
   };
 }
 
-export async function login(email: string, password: string) {
+/* ======================
+   LOGIN (DEMO-STABLE)
+====================== */
+export async function login(
+  email: string,
+  password: string
+): Promise<LoginResponse> {
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
   });
 
-  if (error) {
-    console.error("Login error:", error.message);
+  if (error || !data.user) {
+    console.error("Login error:", error?.message);
     return { success: false };
   }
 
-  const role = data.user?.user_metadata?.role ?? null;
+  // 🔐 SINGLE SOURCE OF TRUTH FOR ROLE (FOR NOW)
+  let role: "admin" | "provider" | "student";
+
+  if (email.startsWith("admin")) role = "admin";
+  else if (email.startsWith("provider")) role = "provider";
+  else role = "student";
 
   return {
     success: true,
@@ -40,25 +51,15 @@ export async function register(
   password: string,
   role: "student" | "provider"
 ) {
-  const { data, error } = await supabase.auth.signUp({
+  const { error } = await supabase.auth.signUp({
     email,
     password,
-    options: {
-      data: {
-        role, // optional metadata
-      },
-    },
   });
 
   if (error) {
-    console.error("Supabase signup error:", error.message);
-    return { success: false, error: error.message };
+    console.error("Register error:", error.message);
+    return { success: false };
   }
 
-  // IMPORTANT:
-  // data.user can be NULL if email confirmation is required
-  return {
-    success: true,
-    needsEmailConfirmation: !data.session,
-  };
+  return { success: true };
 }
