@@ -1,18 +1,26 @@
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 
 export default function ProviderRoute({
   children,
 }: {
   children: JSX.Element;
 }) {
-  const { role, loading } = useAuth();
+  // 🔐 READ DIRECTLY FROM localStorage (SOURCE OF TRUTH)
+  const raw = localStorage.getItem("tsd_user");
 
-  if (loading) return null;
-
-  if (role !== "provider") {
+  if (!raw) {
     return <Navigate to="/login" replace />;
   }
 
-  return children;
+  try {
+    const parsed = JSON.parse(raw);
+
+    if (parsed.role !== "provider") {
+      return <Navigate to="/login" replace />;
+    }
+
+    return children;
+  } catch {
+    return <Navigate to="/login" replace />;
+  }
 }
