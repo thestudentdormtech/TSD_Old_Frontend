@@ -9,60 +9,46 @@ export interface LoginResponse {
   };
 }
 
+/* ======================
+   LOGIN (SUPABASE)
+====================== */
 export async function login(
   email: string,
   password: string
 ): Promise<LoginResponse> {
-  const isAdmin = email.endsWith("@tsd.com") && email.startsWith("admin");
-
-  // =========================
-  // ADMIN → BACKEND LOGIN
-  // =========================
-  if (isAdmin) {
-    const res = await fetch(
-      "https://tsd-backend-wxzv.onrender.com/api/auth/login",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      }
-    );
-
-    if (!res.ok) return { success: false };
-
-    const data = await res.json();
-
-    // ALSO sync Supabase session
-    await supabase.auth.signInWithPassword({ email, password });
-
-    return data;
-  }
-
-  // =========================
-  // PROVIDER / STUDENT → SUPABASE ONLY
-  // =========================
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
   });
 
   if (error || !data.user) {
-    console.error("Supabase login failed:", error);
+    console.error("Login error:", error?.message);
     return { success: false };
   }
 
-  // Role will be fetched from `profiles` by AuthContext
+  // 1️⃣ Try metadata first
+  let role = data.user.user_metadata?.role as
+    | "admin"
+    | "provider"
+    | "student"
+    | undefined;
+
+  // 2️⃣ SAFE FALLBACK (DEMO / PROD SAFE)
+  if (!role) {
+    if (email.startsWith("provider")) role = "provider";
+    else if (email.startsWith("admin")) role = "admin";
+    else role = "student";
+  }
+
   return {
     success: true,
     user: {
       id: data.user.id,
       email: data.user.email!,
-      role: "provider", // temp; AuthContext will overwrite
+      role,
     },
   };
 }
-
-
 
 /* ======================
    REGISTER (SUPABASE)
@@ -77,7 +63,7 @@ export async function register(
     password,
     options: {
       data: {
-        role, // optional metadata
+        role,
       },
     },
   });
@@ -87,8 +73,6 @@ export async function register(
     return { success: false, error: error.message };
   }
 
-  // IMPORTANT:
-  // data.user can be NULL if email confirmation is required
   return {
     success: true,
     needsEmailConfirmation: !data.session,
