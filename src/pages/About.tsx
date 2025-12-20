@@ -101,7 +101,7 @@ export default function About() {
           "Built by students, for students, TSD began with one vision: to make university life simpler, smarter, and more connected.",
           "Whether it’s finding accommodation, understanding visa processes, discovering transport tips, discounts, or landing internships, we bring everything into one trusted platform."
         ]}
-        image="/images/about_us/who-we-are.jpg"
+        image="/images/about_us/who-we-are_1.jpg"
       />
 
       {/* Our Story Section */}
