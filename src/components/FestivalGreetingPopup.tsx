@@ -46,8 +46,8 @@ const FestivalGreetingPopup: React.FC<Props> = ({
           style={{
             position: "relative",
             width: "90%",
-            maxWidth: "480px",     // SMALLER WIDTH
-            maxHeight: "920vh",     // REDUCED HEIGHT
+            maxWidth: "400px",     // SMALLER WIDTH
+            maxHeight: "600vh",     // REDUCED HEIGHT
             overflowY: "auto",
             borderRadius: "12px",
             background: "white",
