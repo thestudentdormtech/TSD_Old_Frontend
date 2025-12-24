@@ -10,16 +10,64 @@ import StudentFunZone from "../components/StudentFunZone";
 import PartnerSection from "../components/PartnerSection";
 import ContactForm from "../components/ContactForm";
 import NavigationButtons from "../components/NavigationButtons";
+import FestivalGreetingPopup from "../components/FestivalGreetingPopup";
+import {
+  FESTIVAL_GREETINGS,
+  FestivalGreeting,
+} from "../data/festivalGreetings";
+
 
 interface HomeProps {
   overlay?: "light" | "ultraLight";
 }
 
+/**
+ * find active festival based on today's date
+ */
+const getActiveFestival = (): FestivalGreeting | null => {
+  const now = new Date();
+
+  return (
+    FESTIVAL_GREETINGS.find((festival) => {
+      const start = new Date(festival.startDate);
+      const end = new Date(festival.endDate);
+
+      // ✅ Make end date inclusive till end of day
+      end.setHours(23, 59, 59, 999);
+
+      return now >= start && now <= end;
+    }) || null
+  );
+};
+
+
 export default function Home({ overlay = "light" }: HomeProps) {
-  
+  const [activeFestival, setActiveFestival] =
+    useState<FestivalGreeting | null>(null);
+
+  useEffect(() => {
+    const festival = getActiveFestival();
+    if (!festival) return;
+
+    const storageKey = `festivalPopupShown_${festival.name}`;
+
+    if (!sessionStorage.getItem(storageKey)) {
+      setActiveFestival(festival);
+      sessionStorage.setItem(storageKey, "true");
+    }
+  }, []);
 
   return (
     <div className="relative w-full overflow-x-hidden">
+          {/* Festival Greeting Popup */}
+      {activeFestival && (
+        <FestivalGreetingPopup
+          imageUrl={activeFestival.imageUrl}
+          animation={activeFestival.animation}
+          soundUrl={activeFestival.soundUrl}
+          onClose={() => setActiveFestival(null)}
+        />
+      )}
       <Navbar />
 
       {/* Fixed Navbar */}
