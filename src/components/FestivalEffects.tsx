@@ -69,7 +69,7 @@ export default function FestivalEffects({ type = "none" }: Props) {
 
     function animate() {
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      ctx.fillStyle = "rgba(0,0,0,0.08)";
       ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = "lighter";
 
@@ -100,7 +100,7 @@ export default function FestivalEffects({ type = "none" }: Props) {
           return;
         }
 
-        ctx.globalAlpha = p.life;
+        ctx.globalAlpha = p.life * 0.85;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
