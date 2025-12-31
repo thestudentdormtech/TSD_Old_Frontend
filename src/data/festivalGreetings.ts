@@ -29,8 +29,8 @@ export const FESTIVAL_GREETINGS: FestivalGreeting[] = [
   
   {
     name: "NewYear",
-    startDate: "2025-12-31",
-    endDate: "2026-01-01",
+    startDate: "2026-01-31",
+    endDate: "2026-01-02",
     imageUrl: "/images/newyear-greeting.jpg",
     animation: "fireworks",
     soundUrl: "/sounds/fireworks.mp3",
