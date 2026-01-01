@@ -36,7 +36,7 @@ export default function FestivalEffects({ type = "none" }: Props) {
     const rand = (min: number, max: number) =>
       Math.random() * (max - min) + min;
 
-    const colors = ["#ff4a4a", "#ffd93d", "#4acaff", "#8aff4a", "#ffffff"];
+    const colors = ["#ff4a4a", "#ff3d3dff", "#0a0425ff", "#133003ff", "#3a051fff"];
 
     function launchRocket() {
       rockets.push({
@@ -69,8 +69,8 @@ export default function FestivalEffects({ type = "none" }: Props) {
 
     function animate() {
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(0,0,0,0.08)";
-      ctx.fillRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H);
+
       ctx.globalCompositeOperation = "lighter";
 
       rockets.forEach((r, i) => {
@@ -230,7 +230,7 @@ export default function FestivalEffects({ type = "none" }: Props) {
         width: "100vw",
         height: "100vh",
         pointerEvents: "none",
-        zIndex: 9999,
+        zIndex: 3000,
       }}
     />
   );

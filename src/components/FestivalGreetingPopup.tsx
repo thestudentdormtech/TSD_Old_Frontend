@@ -37,7 +37,7 @@ const FestivalGreetingPopup: React.FC<Props> = ({
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          zIndex: 9998,
+          zIndex: 2000,
           padding: "10px",
           animation: "fadeIn 0.4s ease-out",
         }}
@@ -46,8 +46,8 @@ const FestivalGreetingPopup: React.FC<Props> = ({
           style={{
             position: "relative",
             width: "90%",
-            maxWidth: "400px",     // SMALLER WIDTH
-            maxHeight: "600vh",     // REDUCED HEIGHT
+            maxWidth: "480px",     // SMALLER WIDTH
+            maxHeight: "920vh",     // REDUCED HEIGHT
             overflowY: "auto",
             borderRadius: "12px",
             background: "white",

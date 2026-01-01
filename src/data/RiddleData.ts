@@ -5,6 +5,41 @@ export interface RiddleData {
 }
 
 export const riddles: Record<string, RiddleData> = {
+
+// ---------- January ----------
+"01-01": { date: "01-01", riddle: "What runs all year long but never moves from its place?", answer: "A calendar" },
+"01-02": { date: "01-02", riddle: "What can you catch but never throw?", answer: "A cold" },
+"01-03": { date: "01-03", riddle: "What room do ghosts avoid in a dorm?", answer: "The living room" },
+"01-04": { date: "01-04", riddle: "What has words but never speaks?", answer: "A book" },
+"01-05": { date: "01-05", riddle: "What kind of coat is always wet when you put it on?", answer: "A coat of paint" },
+"01-06": { date: "01-06", riddle: "What gets bigger the more you take away from it?", answer: "A hole" },
+"01-07": { date: "01-07", riddle: "What has a bed but never sleeps and a mouth but never eats?", answer: "A river" },
+"01-08": { date: "01-08", riddle: "What building has the most stories?", answer: "A library" },
+"01-09": { date: "01-09", riddle: "What has a head, a tail, is brown, and has no legs?", answer: "A coin" },
+"01-10": { date: "01-10", riddle: "What belongs to you but is used more by others?", answer: "Your name" },
+"01-11": { date: "01-11", riddle: "What kind of keys can’t open doors?", answer: "Piano keys" },
+"01-12": { date: "01-12", riddle: "What has a thumb and four fingers but is not alive?", answer: "A glove" },
+"01-13": { date: "01-13", riddle: "What has 88 keys but cannot open a single door?", answer: "A piano" },
+"01-14": { date: "01-14", riddle: "What has many letters but can’t write?", answer: "A mailbox" },
+"01-15": { date: "01-15", riddle: "What has a face and two hands, but no arms or legs?", answer: "A clock" },
+"01-16": { date: "01-16", riddle: "What has a spine but no bones?", answer: "A book" },
+"01-17": { date: "01-17", riddle: "What can you find at the end of a rainbow?", answer: "The letter W" },
+"01-18": { date: "01-18", riddle: "What has cities, but no houses; forests, but no trees; and rivers, but no water?", answer: "A map" },
+"01-19": { date: "01-19", riddle: "What has ears but cannot hear?", answer: "A cornfield" },
+"01-20": { date: "01-20", riddle: "What can fill a room but takes up no space?", answer: "Light" },
+"01-21": { date: "01-21", riddle: "I shave every day, but my beard stays the same. Who am I?", answer: "A barber" },
+"01-22": { date: "01-22", riddle: "What can you hold in your left hand but not in your right?", answer: "Your right elbow" },
+"01-23": { date: "01-23", riddle: "What has no legs but can still run?", answer: "A refrigerator (when it runs)" },
+"01-24": { date: "01-24", riddle: "What has a heart that doesn’t beat?", answer: "An artichoke" },
+"01-25": { date: "01-25", riddle: "What has branches but no leaves, trunk, or fruit?", answer: "A bank" },
+"01-26": { date: "01-26", riddle: "What kind of band never plays music?", answer: "A rubber band" },
+"01-27": { date: "01-27", riddle: "What can you break without touching it?", answer: "A promise" },
+"01-28": { date: "01-28", riddle: "What has a ring but no finger?", answer: "A telephone" },
+"01-29": { date: "01-29", riddle: "What has four wheels and flies?", answer: "A garbage truck" },
+"01-30": { date: "01-30", riddle: "What can go up a chimney down but can’t go down a chimney up?", answer: "An umbrella" },
+"01-31": { date: "01-31", riddle: "What comes once in a minute, twice in a moment, but never in a thousand years?", answer: "The letter M" },
+
+
   "10-01": { date: "10-01", riddle: "I have keys but no locks, I have space but no room, you can enter but you can't go outside. What am I?", answer: "A keyboard" },
   "10-02": { date: "10-02", riddle: "What has to be broken before you can use it?", answer: "An egg" },
   "10-03": { date: "10-03", riddle: "I’m tall when I’m young, and short when I’m old. What am I?", answer: "A candle" },

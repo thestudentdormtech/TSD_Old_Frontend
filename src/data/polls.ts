@@ -4,6 +4,42 @@ export interface Poll {
 }
 
 export const polls: Record<string, Poll> = {
+
+   // ---------- January ----------
+"01-01": { question: "What’s your main goal for this semester?", options: ["Get good grades", "Improve skills", "Meet new people", "Just survive"] },
+"01-02": { question: "How are you feeling about the new year so far?", options: ["Motivated", "Neutral", "Already tired"] },
+"01-03": { question: "How do you prefer to plan your week?", options: ["Digital calendar", "Paper planner", "I don’t plan"] },
+"01-04": { question: "Where do you unpack first when you return to dorm?", options: ["Clothes", "Tech setup", "Snacks", "I don’t unpack"] },
+"01-05": { question: "What’s your favorite way to relax before classes start?", options: ["Gaming", "Binge‑watching", "Reading", "Hanging out with friends"] },
+"01-06": { question: "How early do you check your course portal before semester starts?", options: ["Weeks before", "A few days before", "Night before", "During first class"] },
+"01-07": { question: "How clean is your room right now?", options: ["Spotless", "Normal mess", "Disaster zone"] },
+"01-08": { question: "How do you feel about meeting new roommates?", options: ["Excited", "Nervous", "Depends on the person"] },
+"01-09": { question: "What’s your favorite type of campus event?", options: ["Food events", "Sports", "Workshops", "Cultural shows"] },
+"01-10": { question: "How seriously do you take ‘syllabus week’?", options: ["Very seriously", "Half serious", "It’s still vacation"] },
+"01-11": { question: "Do you color‑code your notes?", options: ["Yes, of course", "Sometimes", "No, too much effort"] },
+"01-12": { question: "Ideal late‑night snack?", options: ["Instant noodles", "Chips", "Chocolate", "Fruit (rare species)"] },
+"01-13": { question: "How many academic WhatsApp/Discord groups are you in?", options: ["1–3", "4–7", "8+ and counting"] },
+"01-14": { question: "What do you use most while studying?", options: ["Lofi music", "White noise", "Silence", "Random YouTube in the background"] },
+"01-15": { question: "When do you usually start assignments?", options: ["Same day", "A few days before", "Night before deadline"] },
+"01-16": { question: "How many alarms do you set for morning classes?", options: ["1", "2–3", "4+", "I rely on luck"] },
+"01-17": { question: "How do you access textbooks mostly?", options: ["Buy physical copies", "E‑books", "Shared PDFs", "Friends’ notes"] },
+"01-18": { question: "What helps you stay awake during late‑night study?", options: ["Coffee", "Energy drinks", "Snacks", "Pure stress"] },
+"01-19": { question: "How do you get to classes?", options: ["Walk", "Shuttle/bus", "Car", "I attend online"] },
+"01-20": { question: "What type of first quiz do you prefer?", options: ["Very easy warm‑up", "Medium level", "Challenging"] },
+"01-21": { question: "How does this semester feel so far?", options: ["Chill", "Manageable", "Already overwhelming"] },
+"01-22": { question: "Group projects are…", options: ["Fun", "Stressful", "Depends on the group"] },
+"01-23": { question: "What’s your go‑to caffeine source?", options: ["Coffee", "Tea", "Energy drink", "No caffeine"] },
+"01-24": { question: "How do you track your tasks?", options: ["Todo app", "Notebook", "Sticky notes", "I don’t"] },
+"01-25": { question: "Favorite type of professor?", options: ["Funny and chill", "Strict but fair", "Quiet but smart"] },
+"01-26": { question: "Do you check your grades immediately when they’re released?", options: ["Yes, instantly", "After a while", "I delay it out of fear"] },
+"01-27": { question: "How often do you do laundry?", options: ["Once a week", "Every 2 weeks", "When I run out of clothes"] },
+"01-28": { question: "Where do you usually study?", options: ["Room desk", "Library", "Common room", "Café"] },
+"01-29": { question: "Would you join more student clubs this year?", options: ["Yes", "Maybe", "No, too busy"] },
+"01-30": { question: "Biggest motivation to study?", options: ["Good grades", "Future career", "Scholarship", "Avoiding backlog"] },
+"01-31": { question: "How has January been for you?", options: ["Productive", "Average", "Chaotic"] },
+
+    // ---------- October ----------
+
   "10-01": { question: "Would you rather have no homework ever again OR no exams ever again?", options: ["No homework", "No exams"] },
   "10-02": { question: "Do you prefer group projects or individual assignments?", options: ["Group projects", "Individual assignments"] },
   "10-03": { question: "Should attendance be mandatory in university lectures?", options: ["Yes", "No"] },
