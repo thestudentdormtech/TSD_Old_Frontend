@@ -69,16 +69,20 @@ export default function Dashboard() {
       try {
         setLoading(true);
 
+        // Calculate default date range (last 30 days)
+        const toDate = new Date().toISOString();
+        const fromDate = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+
         const [
           summaryRes,
           dailyRes,
           nrRes,
           pagesRes,
         ] = await Promise.all([
-          supabase.rpc("analytics_summary"),
-          supabase.rpc("daily_events"),
-          supabase.rpc("new_vs_returning"),
-          supabase.rpc("get_top_pages"),
+          supabase.rpc("analytics_summary", { from_date: fromDate, to_date: toDate }),
+          supabase.rpc("daily_events", { from_date: fromDate, to_date: toDate }),
+          supabase.rpc("new_vs_returning", { from_date: fromDate, to_date: toDate }),
+          supabase.rpc("get_top_pages", { from_date: fromDate, to_date: toDate }),
         ]);
 
         if (summaryRes.error) throw summaryRes.error;
