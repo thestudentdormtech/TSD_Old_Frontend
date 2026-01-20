@@ -855,6 +855,293 @@ export const events: Event[] = [
 
     ]
   },
+
+  // ===== FEBRUARY 2026 – UAE EVENTS =====
+  {
+    id: "dubai-marathon-feb-2026",
+    category: "Music & Lifestyle",
+    title: "Dubai Marathon 2026 – Beach Edition",
+    date: "1 Feb, 2026",
+    startDate: "2026-02-01",
+    endDate: "2026-02-01",
+    location: "Umm Suqeim & Jumeirah Beach Road, Dubai",
+    entry: "Varies (student & public categories)",
+    description: [
+      "Flagship city marathon with marathon, 10km and fun-run distances along the beachside route.",
+      "Nice fitness challenge for students or just a hype morning to cheer runners with friends."
+    ],
+    image: "/images/events/dubai_marathon_beach.jpg",
+    links: [
+    { label: "Official Event Site", url: "https://www.dubaimarathon.org/" },
+    { label: "How to Register", url: "https://www.dubaimarathon.org/race-info/how-to-register/" }
+  ]
+  },
+  {
+    id: "spinneys-dubai-92-cycle-2026",
+    category: "Music & Lifestyle",
+    title: "Spinneys Dubai 92 Cycle Challenge",
+    date: "14–15 Feb, 2026",
+    startDate: "2026-02-14",
+    endDate: "2026-02-15",
+    location: "Expo City Dubai",
+    entry: "Registration required (student-friendly categories)",
+    description: [
+      "One of the region’s biggest cycling events with multiple distances on closed Dubai roads.",
+      "Good pick if you and your friends are into endurance sports or want a new challenge."
+    ],
+    image: "/images/events/spinneys_dubai_92.jpg",
+    links: [
+    { label: "Official Challenge Site", url: "https://cyclechallenge.ae/" },
+    { label: "Event Info & Registration", url: "https://ucigranfondoworldseries.com/en/dubai-spinneys-92-cycle-challenge/" }
+  ]
+  },
+  {
+    id: "dubai-duty-free-tennis-2026",
+    category: "Music & Lifestyle",
+    title: "Dubai Duty Free Tennis Championships",
+    date: "15–28 Feb, 2026",
+    startDate: "2026-02-15",
+    endDate: "2026-02-28",
+    location: "Dubai Duty Free Tennis Stadium, Garhoud",
+    entry: "Ticketed (student-affordable days available)",
+    description: [
+      "ATP/WTA tennis tournament bringing top international players to Dubai.",
+      "Fun post-class outing with a stadium vibe, food stalls, and fan zones."
+    ],
+    image: "/images/events/dubai_duty_free_tennis.jpg",
+    links: [
+    { label: "Official Championships Site", url: "https://dubaidutyfreetennischampionships.com/" },
+    { label: "Tickets – WTA", url: "https://dubaidutyfreetennischampionships.com/tickets/available-tickets/wta-tickets/" },
+    { label: "Tickets – ATP", url: "https://dubaidutyfreetennischampionships.com/tickets/available-tickets/atp-tickets/" }
+  ]
+  },
+  {
+    id: "dubai-polo-gold-cup-2026",
+    category: "Food, Art & Culture",
+    title: "Dubai Polo Gold Cup Series",
+    date: "Feb–Mar 2026",
+    startDate: "2026-02-10",
+    endDate: "2026-03-10",
+    location: "Al Habtoor Polo Resort, Dubai",
+    entry: "Free & ticketed stands",
+    description: [
+      "High-goal polo tournament with matches, lounges, and casual lawn seating.",
+      "Chill weekend plan if you want something outdoorsy and slightly bougie with friends."
+    ],
+    image: "/images/events/dubai_polo_gold_cup.jpg",
+    links: [
+    { label: "Polo Gold Cup Info (Event Search)", url: "https://whatson.ae/search/?q=Dubai+Polo+Gold+Cup+Series+2026" }
+  ]
+  },
+
+  // --- Food, art & culture (Dubai) ---
+  {
+    id: "taste-of-dubai-2026",
+    category: "Food, Art & Culture",
+    title: "Taste of Dubai 2026",
+    date: "Feb 2026 (TBA days)",
+    startDate: "2026-02-20",
+    endDate: "2026-02-22",
+    location: "Dubai (likely Dubai Media City Amphitheatre)",
+    entry: "Ticketed (food samples extra)",
+    description: [
+      "Culinary festival with pop-up kitchens, live cooking demos, and music.",
+      "Perfect for food‑lover students and content creation — very Instagram/TikTok‑friendly setups."
+    ],
+    image: "/images/events/taste_of_dubai.jpg",
+    links: [
+    { label: "Official Taste of Dubai Festival", url: "https://tasteofdubaifestival.com/" },
+    { label: "Tickets (Platinumlist)", url: "https://dubai.platinumlist.net/event-tickets/tasteofdubai" }
+  ]
+  },
+  {
+    id: "inclassica-music-festival-2026",
+    category: "Music & Lifestyle",
+    title: "InClassica International Music Festival",
+    date: "1–15 Feb, 2026",
+    startDate: "2026-02-01",
+    endDate: "2026-02-15",
+    location: "Dubai Opera & partner venues",
+    entry: "Ticketed (student offers sometimes available)",
+    description: [
+      "Classical music festival with orchestras and soloists from around the world.",
+      "Nice change of pace if you're into film scores, piano, or orchestral music."
+    ],
+    image: "/images/events/inclassica_dubai_opera.jpg",
+    links: [
+    { label: "Dubai Opera – Main Site", url: "https://www.dubaiopera.com/" }
+  ]
+  },
+  {
+    id: "phantom-of-the-opera-dubai-2026",
+    category: "Food, Art & Culture",
+    title: "The Phantom of the Opera – Dubai Season",
+    date: "From 22 Feb, 2026",
+    startDate: "2026-02-22",
+    endDate: "2026-03-10",
+    location: "Dubai Opera, Downtown Dubai",
+    entry: "Ticketed (limited cheaper balcony seats)",
+    description: [
+      "Iconic Broadway musical with full staging, live orchestra, and theatre experience.",
+      "Strong option for a dressed-up night out with roommates or a date."
+    ],
+    image: "/images/events/phantom_dubai_opera.jpg",
+    links: [
+    { label: "Phantom at Dubai Opera", url: "https://www.dubaiopera.com/en-US/product-details?ID=d2727167-284b-ee11-be6f-6045bd697659" }
+  ]
+  },
+
+  // --- Academic & tech‑leaning picks / generic February slots ---
+  {
+    id: "emirates-litfest-2026",
+    category: "Academic & Career",
+    title: "Emirates Airline Festival of Literature – Student Days",
+    date: "Late Jan – Early Feb, 2026",
+    startDate: "2026-01-30",
+    endDate: "2026-02-05",
+    location: "Dubai (InterContinental Festival City & other venues)",
+    entry: "Some free sessions, some ticketed",
+    description: [
+      "Talks, workshops, and panels with authors, thinkers, and creatives.",
+      "Good for students who like books, storytelling, or want networking in writing/media."
+    ],
+    image: "/images/events/emirates_litfest.jpg",
+    links: [
+    { label: "Emirates LitFest Official", url: "https://emirateslitfest.com/" },
+    { label: "Ticket Portal (Emirates LitFest)", url: "https://litfesttickets.emirateslitfest.com/" }
+  ]
+  },
+  {
+    id: "uae-swat-challenge-2026",
+    category: "Tech & Innovation",
+    title: "UAE SWAT Challenge (Spectator Days)",
+    date: "Feb 2026 (TBA)",
+    startDate: "2026-02-05",
+    endDate: "2026-02-09",
+    location: "Dubai (special training facility)",
+    entry: "Free for spectators (usually)",
+    description: [
+      "International tactical teams compete in timed challenges and obstacle courses.",
+      "Interesting to watch if you're into training, tactics, and high-intensity competitions."
+    ],
+    image: "/images/events/uae_swat_challenge.jpg",
+    links: [
+    { label: "UAE SWAT Challenge Info", url: "https://uaeswatchallenge.com/en" }
+  ]
+  },
+
+  // --- Abu Dhabi – concerts & culture ---
+  {
+    id: "muse-etihad-arena-2026",
+    category: "Music & Lifestyle",
+    title: "Muse Live at Etihad Arena",
+    date: "4 Feb, 2026",
+    startDate: "2026-02-04",
+    endDate: "2026-02-04",
+    location: "Etihad Arena, Yas Island, Abu Dhabi",
+    entry: "From ~AED 250",
+    description: [
+      "English rock band Muse performing a full arena show with big production.",
+      "Great road‑trip concert idea for rock/alt fans from Dubai campuses."
+    ],
+    image: "/images/events/muse_etihad_arena.jpg",
+    links: [
+    { label: "Etihad Arena – Venue Info", url: "https://www.etihadarena.ae/" }
+  ]
+  },
+  {
+    id: "triyas-2026",
+    category: "Music & Lifestyle",
+    title: "TriYAS by Daman – Night Triathlon",
+    date: "14 Feb, 2026",
+    startDate: "2026-02-14",
+    endDate: "2026-02-14",
+    location: "Yas Marina Circuit, Abu Dhabi",
+    entry: "Registration required, multiple categories",
+    description: [
+      "Night triathlon at the F1 track with options for different fitness levels.",
+      "Bucket-list style event if you want to test endurance in a unique venue."
+    ],
+    image: "/images/events/triyas_yas_marina.jpg",
+    links: [
+    { label: "TriYAS Night Triathlon Info", url: "https://www.yasmarinacircuit.com/" }
+  ]
+  },
+  {
+    id: "al-hosn-festival-2026",
+    category: "Food, Art & Culture",
+    title: "Al Hosn Festival – Winter Edition Finale",
+    date: "Early Feb, 2026",
+    startDate: "2026-02-01",
+    endDate: "2026-02-07",
+    location: "Qasr Al Hosn, Abu Dhabi",
+    entry: "Usually ticketed but affordable",
+    description: [
+      "Heritage festival with traditional crafts, performances, and food stalls.",
+      "Solid culture trip for students interested in UAE history and photography."
+    ],
+    image: "/images/events/al_hosn_festival.jpg",
+    links: [
+    { label: "Al Hosn Festival Info & Tickets", url: "https://abudhabiculture.ae/en/cultural-programmes/heritage-festivals/al-hosn-festival" },
+    { label: "Tickets – Platinumlist", url: "https://abu-dhabi.platinumlist.net/event-tickets/103973/al-hosn-festival-2026" }
+  ]
+  },
+  {
+    id: "mubadala-abu-dhabi-open-2026",
+    category: "Music & Lifestyle",
+    title: "Mubadala Abu Dhabi Open – WTA Tennis",
+    date: "Feb 2026 (TBA)",
+    startDate: "2026-02-10",
+    endDate: "2026-02-18",
+    location: "Abu Dhabi International Tennis Centre",
+    entry: "Ticketed (some cheaper outer-court days)",
+    description: [
+      "Women’s professional tennis tournament with top international players.",
+      "Another good option for live sport with friends if you’re based in Abu Dhabi or visiting."
+    ],
+    image: "/images/events/mubadala_abu_dhabi_open.jpg",
+    links: [
+    { label: "Mubadala Abu Dhabi Open Event Info", url: "https://allsportdb.com/Countries/United-Arab-Emirates" }
+  ]
+  },
+
+  // --- Seasonal / note-worthy citywide happenings ---
+  {
+    id: "valentines-day-uae-2026",
+    category: "Music & Lifestyle",
+    title: "Valentine’s Day in Dubai & Abu Dhabi",
+    date: "14 Feb, 2026",
+    startDate: "2026-02-14",
+    endDate: "2026-02-14",
+    location: "Citywide (rooftop bars, restaurants, beach spots)",
+    entry: "Varies by venue",
+    description: [
+      "Restaurants, rooftops, and lounges run special Valentine’s menus and offers.",
+      "Nice excuse to explore rooftops, sea-view cafes, or do a friend‑group dinner."
+    ],
+    image: "/images/events/valentines_uae_citywide.jpg",
+    links: [
+    { label: "Valentine’s Day Ideas in Dubai", url: "https://www.visitdubai.com/en/articles/valentines-day-dubai" }
+  ]
+  },
+  {
+    id: "ramadan-in-dubai-2026",
+    category: "Food, Art & Culture",
+    title: "Ramadan in Dubai – Early Preparations",
+    date: "From ~17 Feb, 2026",
+    startDate: "2026-02-17",
+    endDate: "2026-03-18",
+    location: "Across Dubai & Abu Dhabi",
+    entry: "Varies",
+    description: [
+      "The holy month is expected to start mid‑February; entertainment slows, while iftar tents and night markets appear.",
+      "Useful context for students: campus timings, event schedules, and nightlife all adjust around this period."
+    ],
+    image: "/images/events/ramadan_in_dubai.jpg",
+    links: [
+    { label: "Dubai Ramadan Guide", url: "https://www.visitdubai.com/" }
+  ]
+  },
 ];
 
 // 💡 Category-based Pro Tips

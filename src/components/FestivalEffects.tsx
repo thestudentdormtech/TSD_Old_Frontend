@@ -36,7 +36,14 @@ export default function FestivalEffects({ type = "none" }: Props) {
     const rand = (min: number, max: number) =>
       Math.random() * (max - min) + min;
 
-    const colors = ["#ff4a4a", "#ff3d3dff", "#0a0425ff", "#133003ff", "#3a051fff"];
+    const colors = [
+  "#4b1717ff",
+  "#260d42ff",
+  "#633106ff",
+  "#2f4749ff",
+  "#FF4081",
+];
+
 
     function launchRocket() {
       rockets.push({
@@ -230,7 +237,7 @@ export default function FestivalEffects({ type = "none" }: Props) {
         width: "100vw",
         height: "100vh",
         pointerEvents: "none",
-        zIndex: 3000,
+        zIndex: 2100,
       }}
     />
   );

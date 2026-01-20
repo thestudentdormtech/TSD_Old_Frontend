@@ -86,6 +86,7 @@ const FestivalGreetingPopup: React.FC<Props> = ({
               width: "100%",
               display: "block",
               borderRadius: "10px",
+               opacity: 0.9, 
             }}
           />
         </div>

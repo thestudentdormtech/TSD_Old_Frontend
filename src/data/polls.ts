@@ -37,6 +37,123 @@ export const polls: Record<string, Poll> = {
 "01-29": { question: "Would you join more student clubs this year?", options: ["Yes", "Maybe", "No, too busy"] },
 "01-30": { question: "Biggest motivation to study?", options: ["Good grades", "Future career", "Scholarship", "Avoiding backlog"] },
 "01-31": { question: "How has January been for you?", options: ["Productive", "Average", "Chaotic"] },
+// ---------- February ----------
+"02-01": { 
+  question: "How do you feel about February overall?", 
+  options: ["Love it", "It’s okay", "Just waiting for it to end"] 
+},
+"02-02": { 
+  question: "What’s your go-to comfort food during busy weeks?", 
+  options: ["Pizza", "Burger", "Biryani", "Anything sweet"] 
+},
+"02-03": { 
+  question: "What do you do when a lecture gets boring?", 
+  options: ["Take notes anyway", "Scroll socials", "Zone out", "Work on other course stuff"] 
+},
+"02-04": { 
+  question: "Best way to spend a free Sunday?", 
+  options: ["Sleep", "Netflix/YouTube", "Go out", "Catch up on work"] 
+},
+"02-05": { 
+  question: "What’s your current study vibe?", 
+  options: ["Grinding hard", "Balanced", "Bare minimum", "Haven’t started"] 
+},
+"02-06": { 
+  question: "How do you usually watch movies/series?", 
+  options: ["Alone", "With friends/roommates", "In the background while doing work"] 
+},
+"02-07": { 
+  question: "What’s your favorite type of music while studying?", 
+  options: ["Lofi", "EDM/house", "Rap", "Movie/Anime OSTs"] 
+},
+"02-08": { 
+  question: "What’s your favorite way to socialize on campus?", 
+  options: ["Clubs/events", "Sports", "Chilling in common areas", "Online only"] 
+},
+"02-09": { 
+  question: "How many streaming platforms do you actively use?", 
+  options: ["1", "2", "3+", "I pirate 👀"] 
+},
+"02-10": { 
+  question: "What’s your ideal Saturday night?", 
+  options: ["Party", "Gaming", "Movie marathon", "Catching up on sleep"] 
+},
+"02-11": { 
+  question: "What do you do when Wi‑Fi dies during an assignment?", 
+  options: ["Panic", "Hotspot", "Take a break", "Blame the universe"] 
+},
+"02-12": { 
+  question: "How do you usually prepare for midterms?", 
+  options: ["Daily revision", "One week plan", "Last 2 days sprint", "Night‑before panic"] 
+},
+"02-13": { 
+  question: "What’s your relationship status this semester?", 
+  options: ["Single and chilling", "In a relationship", "It’s complicated", "Focused on career"] 
+},
+"02-14": { 
+  question: "How are you spending Valentine’s Day?", 
+  options: ["With partner", "With friends", "Solo with food & Netflix", "It’s just another day"] 
+},
+"02-15": { 
+  question: "What do you care most about in a course?", 
+  options: ["Interesting content", "Good grading", "Light workload", "Recorded lectures"] 
+},
+"02-16": { 
+  question: "What’s your main procrastination habit?", 
+  options: ["Scrolling socials", "YouTube rabbit holes", "Gaming", "Cleaning/organizing instead"] 
+},
+"02-17": { 
+  question: "How do you handle group project freeloaders?", 
+  options: ["Confront them", "Do the work anyway", "Tell the prof", "Lower effort from my side too"] 
+},
+"02-18": { 
+  question: "Preferred way to consume news/pop culture?", 
+  options: ["Instagram/TikTok", "Twitter/X", "YouTube", "I don’t keep up"] 
+},
+"02-19": { 
+  question: "What time do you usually sleep on weekdays?", 
+  options: ["Before 11 pm", "11 pm–1 am", "1 am–3 am", "What is sleep?"] 
+},
+"02-20": { 
+  question: "What’s your favorite game genre?", 
+  options: ["FPS", "Sports", "Story/RPG", "I don’t game much"] 
+},
+"02-21": { 
+  question: "Where do you prefer to work on big projects?", 
+  options: ["My room", "Library", "Café", "Coworking / lab space"] 
+},
+"02-22": { 
+  question: "How do you feel about surprise quizzes?", 
+  options: ["Hate them", "Don’t mind", "Depends on difficulty"] 
+},
+"02-23": { 
+  question: "What’s your favorite kind of campus event?", 
+  options: ["Tech / hackathons", "Cultural nights", "Career fairs", "Food festivals"] 
+},
+"02-24": { 
+  question: "What’s your ideal break length during study sessions?", 
+  options: ["No breaks, full focus", "5–10 mins", "15–20 mins", "I live in the break"] 
+},
+"02-25": { 
+  question: "How do you usually decide what to watch next?", 
+  options: ["Trending shows", "Friend recommendations", "Random scrolling", "Rewatch favorites"] 
+},
+"02-26": { 
+  question: "What do you spend the most money on during the semester?", 
+  options: ["Food", "Transport", "Tech/gadgets", "Entertainment"] 
+},
+"02-27": { 
+  question: "What’s your preferred exam format?", 
+  options: ["MCQ", "Short answers", "Open book", "Projects instead of exams"] 
+},
+"02-28": { 
+  question: "How did February feel for you?", 
+  options: ["Very productive", "Decent", "Unproductive", "Total blur"] 
+},
+"02-29": { 
+  question: "It’s a leap day! What would you do with an extra free day?", 
+  options: ["Travel/explore", "Binge shows", "Grind on projects", "Sleep all day"] 
+},
 
     // ---------- October ----------
 
