@@ -28,13 +28,26 @@ export default function PollsCard({ className }: { className?: string }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [hasVoted, setHasVoted] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const { width, height } = useWindowSize();
 
   const fetchPoll = async () => {
     try {
+      setIsLoading(true);
+      setError(null);
+
       const res = await fetch(`${base}/api/poll/today`);
+
+      if (!res.ok) {
+        throw new Error(`Failed to fetch poll: ${res.status} ${res.statusText}`);
+      }
+
       const data = await res.json();
-      if (!data || !data.options) return;
+
+      if (!data || !data.options) {
+        throw new Error("No poll available for today");
+      }
 
       const normalizedVotes = data.votes.map((v: any) => Number(v) || 0);
       const totalVotes = Number(data.totalVotes || 0);
@@ -53,8 +66,12 @@ export default function PollsCard({ className }: { className?: string }) {
         setSelected(saved);
         setHasVoted(true);
       }
+
+      setIsLoading(false);
     } catch (err) {
       console.error("Error fetching poll:", err);
+      setError(err instanceof Error ? err.message : "Failed to load poll");
+      setIsLoading(false);
     }
   };
 
@@ -86,7 +103,33 @@ export default function PollsCard({ className }: { className?: string }) {
     }
   };
 
-  if (!poll) return <div>Loading...</div>;
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center p-6">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#02066f] mx-auto mb-2"></div>
+          <p className="text-[#02066f]">Loading poll...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !poll) {
+    return (
+      <div className="flex items-center justify-center p-6">
+        <div className="text-center">
+          <p className="text-[#02066f] font-semibold mb-2">📊 Student Poll</p>
+          <p className="text-red-600 mb-3">{error || "No poll available"}</p>
+          <button
+            onClick={fetchPoll}
+            className="px-4 py-2 bg-[#02066f] text-white rounded-md hover:bg-[#030a8f] transition-colors"
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <motion.div
@@ -129,9 +172,8 @@ export default function PollsCard({ className }: { className?: string }) {
             <motion.button
               key={option}
               onClick={() => handleSelect(option, i)}
-              className={`relative px-4 py-2 rounded-md text-sm sm:text-base font-medium w-full transition-all ${
-                optionColors[i % optionColors.length]
-              } flex items-center justify-center`}
+              className={`relative px-4 py-2 rounded-md text-sm sm:text-base font-medium w-full transition-all ${optionColors[i % optionColors.length]
+                } flex items-center justify-center`}
               whileHover={{ scale: hasVoted ? 1 : 1.05 }}
               whileTap={{ scale: hasVoted ? 1 : 0.95 }}
               disabled={hasVoted}
