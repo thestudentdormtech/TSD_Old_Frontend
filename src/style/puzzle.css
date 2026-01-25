@@ -210,8 +210,9 @@
 .box1::after  { background-color: #004AAD; bottom: -8%; left: 50%; transform: translateX(-50%); }
 .box2::before { background-color: #004AAD; left: -8%; top: 50%; transform: translateY(-50%); }
 .box2::after  { background-color: #02066f; bottom: -8%; left: 50%; transform: translateX(-50%); }
-.box3::before { background-color: #F9943B; right: -8%; top: 50%; transform: translateY(-50%); }
-.box3::after  { background-color: #F9943B; top: -8%; left: 50%; transform: translateX(-50%); }
+/* Removed knobs for box3 (poll section) to remove orange circle */
+/* .box3::before { background-color: #F9943B; right: -8%; top: 50%; transform: translateY(-50%); } */
+/* .box3::after  { background-color: #F9943B; top: -8%; left: 50%; transform: translateX(-50%); } */
 .box4::before { background-color: #F1EFE7; left: -8%; top: 50%; transform: translateY(-50%); }
 .box4::after  { background-color: #02066f; top: -8%; left: 50%; transform: translateX(-50%); }
 
